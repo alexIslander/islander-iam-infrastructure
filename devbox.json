@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetpack-io/devbox/main/.schema/devbox.schema.json",
+  "packages": [
+    "python312",
+    "python312Packages.uv"
+  ],
+  "env": {
+    "OBSIDIAN_VAULT_PATH": "${OBSIDIAN_VAULT_PATH:-}",
+    "OBSIDIAN_API_KEY": "${OBSIDIAN_API_KEY:-}"
+  },
+  "shell": {
+    "init_hook": [
+      "unset DEVELOPER_DIR",
+      "export NIXPKGS_ALLOW_UNFREE=1",
+      "[ -f .env ] && set -a && while IFS= read -r line || [ -n \"$line\" ]; do [[ -z \"$line\" || \"$line\" =~ ^[[:space:]]*# ]] && continue || export \"$line\"; done < <(grep -v '^[[:space:]]*#' .env | grep -v '^[[:space:]]*$') && set +a",
+      "echo 'Obsidian MCP environment initialized'",
+      "[ -z \"$OBSIDIAN_VAULT_PATH\" ] && echo 'Warning: OBSIDIAN_VAULT_PATH not set. Configure in .env file.' || true",
+      "[ -z \"$OBSIDIAN_API_KEY\" ] && echo 'Warning: OBSIDIAN_API_KEY not set. Configure in .env file.' || true"
+    ]
+  }
+}
+
